@@ -114,7 +114,7 @@ export default function AIAnalyst({ messages, setMessages, context, onChanged })
         note={`Context: ${context.mode} view, snapshot ${context.asOf || 'latest'}${context.from ? `, from ${context.from}` : ''}${context.campaignIds ? `, campaign ${context.campaignIds[0]}` : ''}.`}
         actions={<button className={buttonClass} onClick={() => setMessages([greeting])}>Clear chat</button>}
       >
-        <div className="space-y-3 max-h-[32rem] overflow-y-auto pr-1" aria-live="polite">
+        <div className="space-y-3 max-h-128 overflow-y-auto pr-1" aria-live="polite">
           {messages.map((message, index) => (
             <div key={index} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div className={`max-w-[92%] rounded-2xl p-3 ${message.role === 'user' ? 'bg-indigo-600' : 'bg-slate-800'}`}>
