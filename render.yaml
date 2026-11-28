@@ -1,0 +1,19 @@
+# Render blueprint. Add API keys in the Render dashboard, never in this file.
+# The free plan has an ephemeral disk: saved campaigns and tasks reset on redeploy/restart.
+services:
+  - type: web
+    name: festival-growth-os
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
