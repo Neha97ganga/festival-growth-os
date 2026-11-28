@@ -41,6 +41,7 @@ export async function ask({ ds, store, question, history = [], context = {}, env
     answer: result.text,
     toolsUsed: runner.calls,
     proposals: runner.proposals,
-    notice: failure || 'Rule-based fallback (no LLM API key configured). It understands a limited set of question types.'
+    // Only a failed AI request needs a notice; the answer heading already says "Rule-based analyst".
+    notice: failure
   }
 }

@@ -67,7 +67,7 @@ function Proposal({ proposal, onResolved }) {
 }
 
 // `messages` lives in App so the conversation survives tab switches.
-export default function AIAnalyst({ messages, setMessages, context, ai, onChanged }) {
+export default function AIAnalyst({ messages, setMessages, context, onChanged }) {
   const [question, setQuestion] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -107,16 +107,8 @@ export default function AIAnalyst({ messages, setMessages, context, ai, onChange
     }
   }
 
-  const live = ai && ai.provider !== 'none'
-
   return (
     <div className="space-y-4">
-      <Notice tone={live ? 'info' : 'warn'}>
-        {live
-          ? `LLM mode: ${ai.provider} (${ai.model}). Numbers come from backend tools; check the "data used" line under each answer.`
-          : 'Rule-based fallback — no LLM API key is configured. Answers are deterministic and limited to supported question types. Set ANTHROPIC_API_KEY or GEMINI_API_KEY on the server for LLM mode.'}
-      </Notice>
-
       <Card
         title={<span className="flex items-center gap-2"><Bot size={18} />Growth analyst</span>}
         note={`Context: ${context.mode} view, snapshot ${context.asOf || 'latest'}${context.from ? `, from ${context.from}` : ''}${context.campaignIds ? `, campaign ${context.campaignIds[0]}` : ''}.`}

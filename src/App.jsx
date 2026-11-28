@@ -127,7 +127,7 @@ function App() {
         {active === 'Strategy' && <Strategy refreshKey={refreshKey} onChanged={changed} />}
         {active === 'Campaigns' && <CampaignManager refreshKey={refreshKey} onChanged={changed} />}
         {active === 'Tasks' && <TasksManager refreshKey={refreshKey} onChanged={changed} />}
-        {active === 'AI Analyst' && <AIAnalyst messages={messages} setMessages={setMessages} context={context} ai={meta.data?.ai} onChanged={changed} />}
+        {active === 'AI Analyst' && <AIAnalyst messages={messages} setMessages={setMessages} context={context} onChanged={changed} />}
 
         <footer className="text-center text-xs text-slate-500">Festival Growth OS · historical data is synthetic; plan figures are assumptions</footer>
       </main>

@@ -70,7 +70,7 @@ Open http://localhost:5000 (on Windows, `start-demo.cmd` does install, build, st
    GEMINI_MODEL=gemini-3.6-flash
    ```
 4. Verify the model with your key: `npm run check-ai`, then `npm run check-ai -- --chat` (uses quota). Read the two answers yourself.
-5. Restart `npm start`. The console and the AI Analyst banner show the provider and model.
+5. Restart `npm start`. The console and the label above each analyst answer show the model.
 
 **Model availability:** on 27 November 2026 the providers' public documentation listed `claude-opus-5-5` and `gemini-3.6-flash` (marked Stable; a newer `gemini-3.8-flash` is also listed). Availability **to your account** is unverified until step 4 passes.
 
