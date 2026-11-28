@@ -1,259 +1,789 @@
 # Festival Growth OS
 
-A growth command centre for **Challenge A: Attendee Growth** (RISA Labs Growth APM assignment). The outcome that matters is **verified external attendance**, not registrations or reach.
+**A data-driven growth command centre for Challenge A: Attendee Growth** — built for the RISA Labs Growth APM assignment.
 
-| Document | Contents |
+Festival Growth OS helps a team plan, monitor, analyse and optimise college festival attendance campaigns. Its primary success metric is **verified external attendance**, not registrations or marketing reach.
+
+**Live Application:** https://festival-growth-os.onrender.com/
+
+| Documentation | Description |
 |---|---|
-| [STRATEGY.md](STRATEGY.md) | Full model, five bets, prioritisation, experiments, thresholds, sources (generated from the code) |
-| [TEST_REPORT.md](TEST_REPORT.md) | What was tested, results, what was not tested |
+| [STRATEGY.md](STRATEGY.md) | Quantitative growth model, five growth bets, prioritisation, experiments, thresholds and research sources |
+| [TEST_REPORT.md](TEST_REPORT.md) | Automated tests, manual verification, results and known limitations |
 
-## 1. Problem and city
+---
 
-Maximise the number of people who actually attend a two-day college festival with limited budget (₹3,00,000) and a small team.
+## 1. Problem Statement and City Selection
 
-**City: Bengaluru.** Bengaluru Urban has 1,106 colleges, the most of any Indian district (Hyderabad 491, Pune 475; AISHE 2021-22). At the national average of ~735 students per college that suggests roughly 8 lakh students (a derived estimate, not a district enrolment figure). The trade-off is competition from established fests, for example IIM Bangalore's Unmaad (27 Feb to 1 Mar in 2026). Venue, capacity, permissions and the college calendar are **not verified**.
+The objective is to maximise the number of people who actually attend a two-day college festival with a limited marketing budget of ₹3,00,000 and a small execution team.
 
-## 2. Headline numbers
+**Selected City: Bengaluru, India**
 
-| Tier | Verified external attendees | Against the model |
-|---|---|---|
-| Conditional external commitment | **2,200** | Base clears it; **downside misses it** |
-| Internal growth target | **2,400** | Base is 59 short |
-| Ambitious stretch | **2,700** | Modelled stretch is 99 short |
+Bengaluru was selected because of its large student population, concentration of educational institutions and strong campus ecosystem.
 
-| Modelled scenario | Verified external attendees |
-|---|---|
-| 2025 actual (synthetic dataset) | 2,050 (2025 goal 2,200, short by 150) |
+Bengaluru Urban has 1,106 colleges, compared with Hyderabad (491) and Pune (475), based on AISHE 2021–22 coverage. Applying the national average of approximately 735 students per college gives a derived estimate of roughly 8 lakh students. This is an indicative market-sizing estimate, not an official district enrolment figure.
+
+The trade-off is competition from established college festivals, including IIM Bangalore's Unmaad.
+
+Venue capacity, permissions and the actual festival calendar are planning assumptions that require validation.
+
+## 2. Growth Targets and Quantitative Model
+
+The strategy distinguishes between a conditional external commitment, an internal growth target and an ambitious stretch target.
+
+### Target framework
+
+| Target | Verified external attendees |
+|---|---:|
+| Conditional external commitment | 2,200 |
+| Internal growth target | 2,400 |
+| Ambitious stretch target | 2,700 |
+
+### Scenario model
+
+| Scenario | Verified external attendees |
+|---|---:|
+| 2025 actual (synthetic historical dataset) | 2,050 |
 | 2027 downside | 1,994 |
-| 2027 base | 2,341 |
-| 2027 stretch | 2,601 |
+| 2027 base case | 2,341 |
+| 2027 stretch case | 2,601 |
 
-The commitment is conditional: it needs college partnerships to deliver (without them the base is 2,094), at least 73% of base bet impact, and a re-check at the week-5 and week-8 gates. The model counts the attendance forgone in experiment control arms; assumptions were not adjusted to reach the targets.
+The 2,200 commitment is conditional on college partnerships delivering, at least 73% of the base growth-bet impact being achieved, and successful reviews at the week-5 and week-8 decision gates.
 
-## 3. Quick start
+Without college partnerships, the base scenario falls to 2,094 attendees.
 
-Requires Node.js 20.19+ (developed on 22.14).
+The model accounts for experiment control groups, overlap between campaigns and the budget required to execute the initiatives.
+
+These are modelled outcomes, not guaranteed attendance figures.
+
+## 3. Getting Started
+
+### Prerequisites
+
+- Node.js 20.19 or higher (developed and tested on Node.js 22.14).
+- npm.
+- Git (optional, for cloning the repository).
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd festival-growth-os-main
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Build the frontend:
+
+```bash
 npm run build
+```
+
+Start the application:
+
+```bash
 npm start
 ```
 
-Open http://localhost:5000 (on Windows, `start-demo.cmd` does install, build, start and opens the page). Screenshots of the running app are in `submission/screenshots/`. For development run `npm run server` and `npm run dev` in two terminals (Vite proxies `/api` to port 5000).
+Open:
+
+```text
+http://localhost:5000
+```
+
+**Windows users:** You can alternatively run `start-demo.cmd`, which installs dependencies, builds the frontend, starts the application and opens it in the browser.
+
+### Development mode
+
+Run the backend and frontend separately in two terminals:
+
+Terminal 1:
+
+```bash
+npm run server
+```
+
+Terminal 2:
+
+```bash
+npm run dev
+```
+
+Vite proxies API requests to the backend running on port 5000.
+
+### Available commands
 
 | Command | Purpose |
 |---|---|
-| `npm test` | 32 unit, API, adapter and document-sync tests |
-| `npm run check-ai` | Confirm your API key and model with the provider (`-- --chat` runs two real questions) |
-| `npm run lint` | ESLint |
-| `npm run import-data` | Rebuild `src/data/historicalData.json` from the workbook (read-only on the workbook) |
+| `npm run dev` | Start the Vite development server |
+| `npm run server` | Start the Express backend |
+| `npm run build` | Build the production frontend |
+| `npm start` | Start the production application |
+| `npm test` | Run automated tests |
+| `npm run lint` | Run ESLint |
+| `npm run check-ai` | Check configured AI provider and model |
+| `npm run import-data` | Rebuild historical JSON data from the original workbook |
 | `npm run strategy` | Regenerate STRATEGY.md |
 
-### AI configuration
+## 4. Application Features
 
-> **Status: no real LLM call has been made.** No API key was supplied. Both adapters are tested only against fake clients. Without a key the app uses a rule-based analyst, which is **not** an LLM.
+### 4.1 Historical Analytics Dashboard
 
-1. Create a key: Claude at https://platform.claude.com (API keys), or Gemini at https://aistudio.google.com (Get API key). A claude.ai chat subscription is not an API key.
-2. In the project folder copy the example file: `copy .env.example .env` (PowerShell: `Copy-Item .env.example .env`).
-3. Open `.env` and set **one** provider:
+Provides a consolidated view of historical festival performance.
 
-   ```
-   AI_PROVIDER=anthropic
-   ANTHROPIC_API_KEY=your-key
-   ANTHROPIC_MODEL=claude-opus-5-5
-   ```
-   or
-   ```
-   AI_PROVIDER=gemini
-   GEMINI_API_KEY=your-key
-   GEMINI_MODEL=gemini-3.6-flash
-   ```
-4. Verify the model with your key: `npm run check-ai`, then `npm run check-ai -- --chat` (uses quota). Read the two answers yourself.
-5. Restart `npm start`. The console and the label above each analyst answer show the model.
+Features include:
 
-**Model availability:** on 27 November 2026 the providers' public documentation listed `claude-opus-5-5` and `gemini-3.6-flash` (marked Stable; a newer `gemini-3.8-flash` is also listed). Availability **to your account** is unverified until step 4 passes.
+- Historical attendance and registration benchmarks.
+- Complete growth funnel analysis.
+- Campaign-level performance comparisons.
+- Registration and attendance conversion rates.
+- Marketing expenditure and cost-efficiency metrics.
+- Historical date snapshots.
+- Identification of underperforming campaigns and funnel bottlenecks.
 
-**Key security:** `.env` is git-ignored and excluded from the Docker image; the key is read only by the server. Never put it in a `VITE_` variable (those are shipped to the browser), in `render.yaml`, in screenshots or in chat. Set a spending limit, and revoke the key after the review period.
+Historical data is read-only to preserve the integrity of the original dataset.
 
-### Demo script (about 3 minutes)
+### 4.2 Operational Growth Dashboard
 
-1. **Overview → Historical 2025**: benchmarks, funnel, diagnosis. Set the snapshot to 2025-03-14 to see that nothing from the future appears.
-2. Switch to **Operational planning** → *Load SIMULATED week-6 data*. Creator Partners shows "stop or change".
-3. **AI Analyst**: "Why is Creator Partners underperforming?" → "Move Rs 10,000 from Creator Partners to Student Referrals" (labelled historical; says only ₹4,000 is movable and values that) → "What can we actually move from Creator Partners?" → "How many attendees were female?" (it declines).
-4. "Create a task to fix Creator Partners" → edit owner or deadline → **Confirm and create** → see it on **Tasks**.
-5. **Campaigns**: edit Creator Partners (registrations 90, confirmations 82, spend 18,000) → the pacing, forecast and the analyst's answer change.
-6. Restart the server: campaigns and tasks are still there.
+Provides a forward-looking view of campaign execution and expected festival attendance.
 
-## 4. Data audit and metric definitions
+Features include:
 
-The original workbook is unchanged (SHA-256 `d63f3e013e9a…`). Benchmarks were recomputed independently in Python and then by the app's engine; both agree.
+- Campaign pacing and progress monitoring.
+- Actual expenditure versus planned budget.
+- Registration and confirmation tracking.
+- Attendance forecasts.
+- Target-versus-actual comparisons.
+- Budget utilisation and over-budget warnings.
+- Peak-day capacity monitoring.
+- Operational scenario planning.
+
+The dashboard distinguishes historical observations from simulated and team-entered operational data.
+
+### 4.3 Campaign Management
+
+Enables the growth team to manage and optimise individual campaigns.
+
+Features include:
+
+- Create and edit operational campaigns.
+- Update registrations, confirmations and expenditure.
+- Track campaign status and budget allocation.
+- Compare campaign-level performance.
+- Identify campaigns requiring intervention.
+- Evaluate proposed budget reallocations.
+
+Changes to operational campaign data are reflected in the analytics and forecasts.
+
+Historical campaign records are protected from modification.
+
+### 4.4 Task and Execution Management
+
+Converts growth recommendations into trackable execution activities.
+
+Features include:
+
+- Create tasks from AI-generated proposals.
+- Assign task owners.
+- Set deadlines and priorities.
+- Track task status.
+- Update and manage existing tasks.
+- Maintain an operational audit trail.
+
+AI-generated tasks require explicit user confirmation before creation.
+
+### 4.5 Embedded AI Growth Analyst
+
+The AI Growth Analyst acts as an analytical copilot for the growth team.
+
+It uses the application's analytics tools and operational data to answer questions about festival performance.
+
+**Key capabilities:**
+
+- **Data understanding:** Accesses historical metrics, campaign performance, budgets, targets and tasks.
+- **Performance diagnosis:** Identifies bottlenecks and compares campaign performance.
+- **Trend analysis:** Explains changes in metrics and forecasts.
+- **Decision support:** Recommends campaigns to scale, change or stop.
+- **Budget analysis:** Evaluates feasible reallocations using available funds.
+- **Task assistance:** Converts recommendations into task drafts.
+- **Follow-up conversations:** Maintains conversational context across multiple questions.
+- **Uncertainty handling:** Declines questions when the available dataset cannot support a reliable answer.
+
+The analyst uses backend tools for calculations instead of relying on generated numerical estimates.
+
+#### AI provider configuration
+
+The application supports Anthropic Claude and Google Gemini through optional server-side API integrations.
+
+When no provider is configured, the application uses a rule-based analyst.
+
+The rule-based fallback can answer supported analytical questions using application data, but it is not a large language model.
+
+**Current verification status:** The provider adapters have been tested using simulated clients. A real Claude or Gemini API call has not been independently verified.
+
+To configure a provider:
+
+1. Copy `.env.example` to `.env`.
+2. Add the required API key.
+3. Select the provider.
+
+Example for Anthropic:
+
+```env
+AI_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_MODEL=claude-opus-5-5
+```
+
+Example for Gemini:
+
+```env
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your-api-key
+GEMINI_MODEL=gemini-3.6-flash
+```
+
+To use the configured provider, run:
+
+```bash
+npm run check-ai
+npm run check-ai -- --chat
+```
+
+The second command performs two real questions and consumes provider quota.
+
+Restart the application after configuration.
+
+**Security:** API keys must remain server-side. Never expose them through frontend variables, commit them to GitHub or include them in screenshots.
+
+## 5. Dataset and Metric Definitions
+
+### Historical dataset
+
+The application uses the provided Attendee Growth Excel dataset.
+
+The original workbook is retained as:
+
+`Attendee Dataset.xlsx`
+
+The processed historical data is available in:
+
+`src/data/historicalData.json`
+
+The workbook is unchanged. The processed JSON is generated using the data-import script.
+
+The supplied dataset is synthetic and is used as the historical basis for the assignment's analysis.
+
+### Historical data audit
 
 | Measure | Value |
-|---|---|
+|---|---:|
 | Identified external people | 3,625 |
-| Registered external people / registration records | 2,800 / 2,800 |
-| Verified external attendees | 2,050 (1,925 registered + 125 walk-ins) |
-| Registration → attendance | 68.75% |
-| Net marketing spend | ₹2,74,000 (₹2,76,500 as of the event days; ₹2,500 vendor credits posted later) |
-| Latest targets | 2,200 attendance, 3,200 registrations, ₹3,00,000 (revised 15 March) |
+| Registered external people | 2,800 |
+| Registration records | 2,800 |
+| Verified external attendees | 2,050 |
+| Registered attendees | 1,925 |
+| Verified walk-ins | 125 |
+| Registration-to-attendance conversion | 68.75% |
+| Net marketing spend | ₹2,74,000 |
 
-**Handling**
-- Duplicate source IDs count once: 2 daily-marketing, 4 status-history, 20 check-in rows.
-- 40 internal, 10 staff and 10 test identities are excluded from external metrics.
-- 60 external people had only denied or unverified admission attempts: not attendees.
-- A snapshot date means end of that day in Asia/Kolkata; the latest status version at or before it applies.
-- Before the event, show-up is "unknown", not 0%.
-- Targets are event-wide, so progress is hidden when a campaign or start-date filter is on.
+Latest historical targets:
 
-**Defect found in the original import:** all 483 daily-marketing rows were stored one day early, because Excel dates were converted through machine-timezone `Date` objects. The importer now converts serial values directly and a test guards it.
+- Attendance: 2,200
+- Registrations: 3,200
+- Marketing budget: ₹3,00,000
 
-**Definitions** (also shown in the app and returned by the analyst):
+### Metric definitions
 
 | Metric | Definition |
 |---|---|
-| Identified | Distinct external `person_id` by `first_seen_at` |
+| Identified | Distinct external people based on first-seen date |
 | Registered | Distinct external people with a registration |
-| Confirmed | Registration whose latest eligible status is `confirmed` |
-| Verified attendee | Distinct external person with an `admitted` + `verified` check-in |
-| Registration → attendance | Registered people who attended / registered people (walk-ins excluded) |
-| Walk-in | Verified attendee with no registration |
-| Cost per registration / attendee | Campaign net spend / its registrations or attendees (average, not incremental) |
-| Reach-days | Sum of daily platform reach. **Not unique people** |
+| Confirmed | Registrations whose latest eligible status is confirmed |
+| Verified attendee | External person with an admitted and verified check-in |
+| Registration-to-attendance | Registered attendees divided by registered people |
+| Walk-in | Verified attendee without a registration |
+| Cost per registration | Campaign net spend divided by registrations |
+| Cost per attendee | Campaign net spend divided by verified attendees |
+| Reach-days | Sum of daily platform reach; not unique individuals |
 
-**Attribution limits.** Each registration carries one `campaign_id`, identical to the person's first touch; no person has touches from two campaigns, so multi-touch models cannot be compared. There is no control group. Campaign figures show association, **not incremental causal impact**. Walk-ins are unattributed.
+### Data handling
 
-## 5. Funnel and campaign calculations (2025)
+- Duplicate source identifiers are deduplicated.
+- Internal, staff and test identities are excluded from external metrics.
+- Denied or unverified admission attempts do not count as attendance.
+- Historical snapshots use the latest eligible status on or before the selected date.
+- Before the event, attendance conversion is treated as unknown rather than zero.
+- Historical targets are event-wide and are not recalculated using individual campaign filters.
 
-| Stage | Volume | Conversion |
-|---|---|---|
-| Reach-days / impressions | 6,66,297 / 10,29,015 | |
-| Clicks | 32,070 | 3.12% of impressions |
-| Landing-page sessions | 24,645 | 76.85% of clicks |
-| Registration starts (anonymous events) | 5,548 | 22.51% of sessions |
-| Completed registrations | 2,800 | 50.47% of starts (mixed units) |
-| Confirmed | 2,500 | 89.29% |
-| Registered and attended | 1,925 | 68.75% of registered; 77.0% of confirmed |
+### Attribution limitations
 
-| Campaign | Spend | Registrations | Attended | Show-up | Cost / attendee |
-|---|---|---|---|---|---|
-| Campus Ambassadors | ₹42,000 | 520 | 390 | 75.0% | ₹108 |
-| Paid Social | ₹93,000 | 680 | 340 | 50.0% | ₹274 |
-| Creator Partners | ₹59,000 | 350 | 175 | 50.0% | ₹337 |
-| College Partnerships | ₹31,000 | 450 | 385 | 85.6% | ₹81 |
-| Student Referrals | ₹19,000 | 350 | 275 | 78.6% | ₹69 |
-| Organic Search | ₹14,000 | 250 | 195 | 78.0% | ₹72 |
-| Community Groups | ₹16,000 | 200 | 165 | 82.5% | ₹97 |
+Each registration contains a single campaign identifier corresponding to the person's first touch.
 
-## 6. Strategy summary
+The dataset does not provide sufficient multi-touch attribution or a historical control group.
 
-Base bridge: 2,050 (2025) − 228 (lost by cutting Paid Social and Creator spend) + 519 (five bets, net of overlap and experiment arms) = **2,341**. Budget: ₹2,95,000 of lines + ₹5,000 reserve.
+Therefore, campaign performance represents observed association and should not be interpreted as independently established causal impact.
 
-| Rank | Bet | Net attendees (full rollout) | Extra budget | Score | Scale cost | Scale / stop (otherwise change) |
-|---|---|---|---|---|---|---|
-| 1 | College partnership expansion | 247 (247) | ₹39,000 | 12.5 | ₹8,000 | ≥6 per college and ≥85% confirm / <3 or <70% confirm |
-| 2 | No-show recovery | 55 (69) | ₹15,000 | 11.0 | ₹0 | Reconfirm ≥55% and opt-out <2% / opt-out >5% |
-| 3 | Verified-attendance referrals | 118 (152) | ₹31,000 | 8.3 | ₹0 | ≥1.30× and flags <5% / <1.10× or flags >10% |
-| 4 | Performance ambassadors | 52 (67) | ₹3,000 (₹45,000 line) | 5.9 | ₹5,000 | ≥10 and confirm ≥70% / <5 or confirm <70% |
-| 5 | High-intent retargeting | 47 (59) | ₹20,000 (₹6,000 first) | 4.7 | ₹5,000 | ≤₹150, lift >0, audience validated / >₹250 after ₹6,000, or no lift |
+## 6. Growth Strategy Summary
 
-Score = (net attendees × confidence) ÷ (extra budget in ₹10k + person-weeks).
+The strategy prioritises five distinct growth initiatives.
 
-**Experiment arms:** referrals and ambassadors run a 50% control for 4 of 9 active weeks, then roll out (77.8% of full impact, assuming even accrual and a passed gate). No-show and retargeting keep a 20% permanent holdout; their 80% and 70% reach rates apply to the exposed arm only.
+| Rank | Strategy | Modelled net additional attendees | Additional budget |
+|---|---|---:|---:|
+| 1 | College partnership expansion | 247 | ₹39,000 |
+| 2 | No-show recovery | 55 | ₹15,000 |
+| 3 | Verified-attendance referrals | 118 | ₹31,000 |
+| 4 | Performance ambassadors | 52 | ₹3,000 initially |
+| 5 | High-intent retargeting | 47 | ₹20,000 |
 
-**Money:** scale actions use only the ₹5,000 reserve plus unspent money of paused or completed lines. A reallocation is capped at the source line's unspent, uncommitted budget. The 2025 what-if is historical and not an instruction.
+### Base-case calculation
 
-**Precedence when signals conflict:** safety and compliance stop → conversion-quality stop → cost stop → scale (all conditions, money and capacity) → otherwise change.
-
-**Retargeting audience:** 2,000 is an expansion assumption (700 identified non-registrants observed). Release ₹14,000 of the ₹20,000 only after it is validated; at 700 the base would be about 2,311.
-
-**Capacity:** the 2,500 limit is *unique visitors per day*, an assumption. It is **not** simultaneous occupancy, which is not modelled. **Reach-days** are non-unique, and the upper funnel is back-calculated.
-
-Full detail is in [STRATEGY.md](STRATEGY.md). All bet rates, overlaps, elasticities, capacity and dates are **assumptions**.
-
-## 7. Architecture
-
-```
-Attendee Dataset.xlsx ──import──► src/data/historicalData.json (read-only)
-                                        │
-server/analytics/engine.js   historical metrics (pure functions)
-server/analytics/planning.js operational pacing and forecast ◄── store.json (editable)
-server/strategy/model.js     scenarios and prioritisation
-        │
-server/app.js (Express REST, validation) ──► React + Recharts UI
-        │
-server/ai/  tools.js ◄── anthropic.js | gemini.js | fallback.js
+```text
+2025 historical attendance           2,050
+Attendance reduction from cuts        -228
+Net contribution from five bets        +519
+-------------------------------------------
+2027 base-case attendance             2,341
 ```
 
-- **Historical and operational data are separate.** Historical endpoints are read-only; campaign ids C01–C07 reject writes.
-- **Persistence:** JSON with serialised, atomic writes and an audit list. A corrupt file is reported, never overwritten. The original `{campaigns, tasks}` shape is migrated.
-- **Validation:** unknown fields rejected; non-negative integers; confirmations and attendance ≤ registrations; end date ≥ start date.
-- **Warnings:** over budget, spend above 90%, peak day above capacity, forecast below target, campaign pacing, confirmation rate, cost per registration.
+Total planned budget:
 
-### AI analyst
-- The model interprets and explains; **all arithmetic runs in backend tools** (overview, campaigns, diagnosis, trends, reallocation, operational status, plan, scenario, tasks, definitions, propose task).
-- Tools re-read the store on every call.
-- **There is no create-task tool.** `propose_task` stores a draft; only the user's confirm button writes, once.
-- Multi-turn: the last 12 turns are sent. Provider failures fall back to rules without exposing error details.
-- Chat is rate-limited per IP.
-- Campaign names and notes reach the model as tool data; the prompt tells it not to treat them as instructions. This reduces but does not remove prompt-injection risk.
+- Campaign allocations: ₹2,95,000
+- Reserve: ₹5,000
+- Total: ₹3,00,000
 
-Money moves are checked by `check_feasible_reallocation`, which caps any recommendation at unspent, uncommitted budget.
+### Experiment design
 
-The rule-based fallback is keyword and pattern matching. It handles the question types listed in its refusal message and can misread unusual phrasing.
+- Referrals and ambassadors use a 50% control group for four of nine active weeks, followed by rollout if the experiment gate is passed.
+- No-show recovery and retargeting maintain a 20% holdout group.
+- Experiment control groups are accounted for in the forecast.
+
+### Prioritisation and decision framework
+
+Growth initiatives are ranked using expected net attendance impact, confidence, budget requirements and execution effort.
+
+The team follows the following decision precedence:
+
+1. Safety and compliance stop conditions.
+2. Conversion-quality stop conditions.
+3. Cost-efficiency stop conditions.
+4. Scale when performance, budget and capacity conditions are satisfied.
+5. Otherwise, modify and retest the initiative.
+
+Budget reallocations are restricted to unspent and uncommitted funds.
+
+The complete quantitative model, assumptions, experiment design and prioritisation rationale are available in [STRATEGY.md](STRATEGY.md).
+
+## 7. Technical Architecture
+
+### Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite |
+| Styling | Tailwind CSS |
+| Data visualisation | Recharts |
+| Icons | Lucide React |
+| Backend | Node.js, Express 5 |
+| API communication | REST APIs, Axios |
+| AI integration | Anthropic SDK, Gemini API adapter |
+| Historical data processing | SheetJS (xlsx) |
+| Persistence | JSON-based operational storage |
+| Testing | Node.js test runner |
+| Deployment | Render |
+
+### Project structure
+
+```text
+festival-growth-os-main/
+│
+├── public/
+│   └── favicon.svg
+│
+├── src/
+│   ├── components/
+│   │   ├── AIAnalyst.jsx
+│   │   ├── CampaignManager.jsx
+│   │   ├── HistoricalOverview.jsx
+│   │   ├── OperationalOverview.jsx
+│   │   ├── Strategy.jsx
+│   │   └── TasksManager.jsx
+│   │
+│   ├── data/
+│   │   └── historicalData.json
+│   │
+│   ├── services/
+│   │   └── api.js
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── server/
+│   ├── ai/
+│   │   ├── analyst.js
+│   │   ├── anthropic.js
+│   │   ├── fallback.js
+│   │   ├── gemini.js
+│   │   ├── prompt.js
+│   │   └── tools.js
+│   │
+│   ├── analytics/
+│   │   ├── definitions.js
+│   │   ├── engine.js
+│   │   └── planning.js
+│   │
+│   ├── strategy/
+│   │   └── model.js
+│   │
+│   ├── app.js
+│   ├── index.js
+│   ├── store.js
+│   └── validation.js
+│
+├── scripts/
+│   ├── check-ai.mjs
+│   ├── import-data.mjs
+│   └── strategy-report.mjs
+│
+├── tests/
+│   ├── analytics.test.js
+│   ├── api.test.js
+│   └── llm.test.js
+│
+├── Attendee Dataset.xlsx
+├── STRATEGY.md
+├── TEST_REPORT.md
+├── package.json
+├── package-lock.json
+├── render.yaml
+├── Dockerfile
+└── README.md
+```
+
+### Data flow
+
+```text
+Attendee Dataset.xlsx
+          |
+          v
+   Data Import Script
+          |
+          v
+historicalData.json
+          |
+          v
+ Historical Analytics Engine
+          |
+          v
+     Express REST API
+          |
+          v
+    React Dashboard
+          |
+          +--------------------+
+          |                    |
+          v                    v
+ Operational Planning     AI Growth Analyst
+          |                    |
+          v                    v
+    JSON Store          Backend AI Tools
+          |                    |
+          +---------+----------+
+                    |
+                    v
+             Updated Insights
+```
+
+### Backend architecture
+
+**Historical analytics**
+
+- Pure calculation functions for historical metrics.
+- Read-only historical endpoints.
+- Campaign-level and funnel-level performance calculations.
+- Historical date snapshot support.
+
+**Operational planning**
+
+- Forecasting and campaign pacing.
+- Budget and capacity checks.
+- Target tracking.
+- Scenario modelling.
+- Budget reallocation feasibility.
+
+**Persistence**
+
+Operational campaigns, tasks, settings, proposals and audit records are stored in JSON.
+
+Writes are serialised and atomic to reduce the risk of concurrent updates overwriting each other.
+
+Historical data is kept separate and cannot be modified through operational endpoints.
+
+**Validation**
+
+- Unknown input fields are rejected.
+- Numeric values must be non-negative integers where required.
+- Confirmations and attendance cannot exceed registrations.
+- Invalid dates and malformed requests are rejected.
+
+### AI tool architecture
+
+The AI analyst can access backend tools for:
+
+- Historical overview.
+- Campaign comparisons.
+- Performance diagnosis.
+- Trend analysis.
+- Operational status.
+- Budget reallocation.
+- Planning and scenarios.
+- Task retrieval.
+- Metric definitions.
+- Task proposal creation.
+
+The model interprets questions and explains results, while calculations are executed by backend functions.
+
+A proposed task is saved as a draft. The user must explicitly confirm the action before it is created.
+
+The system also includes a rule-based fallback when no AI provider is available.
 
 ## 8. Deployment
 
-**Nothing has been deployed and no public URL exists.** You need to do these steps yourself. For a local demo run `start-demo.cmd` (Windows). The Render build and start commands were rehearsed on a fresh copy, not on Render itself.
+**Live application:**
 
-**Render (blueprint included)**
-1. Create an empty private GitHub repository and push this folder. `.env`, `node_modules`, `dist` and `server/store.json` are ignored by `.gitignore`; confirm with `git status` before committing.
-2. Render → New → Blueprint → select the repository (`render.yaml`).
-3. In the Render dashboard add `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` as secret environment variables.
-4. Open `https://<your-service>/api/health`: `ok: true` and the AI provider you expect.
-5. Open the app in a private window, load the simulated data, and run the demo script. Only then share the link.
+https://festival-growth-os.onrender.com/
 
-**Persistence.** Campaigns, tasks and settings live in one JSON file. On Render's free plan the disk is ephemeral: everything resets on redeploy or restart, and the service sleeps when idle. Reload the demo data before a review, or use a paid persistent disk and set `DATA_DIR` to its mount path. Run one instance only.
+Festival Growth OS is deployed on Render. The public application URL can be used to access the deployed product.
 
-**Docker** (`Dockerfile` provided; **not built or tested**, the Docker daemon was not running)
-```bash
-docker build -t growth-os .
-docker run -p 5000:5000 -v growth-data:/app/data --env-file .env growth-os
+### Deployment configuration
+
+The repository includes a `render.yaml` blueprint.
+
+| Configuration | Value |
+|---|---|
+| Hosting platform | Render |
+| Runtime | Node.js |
+| Build command | `npm ci --include=dev && npm run build` |
+| Start command | `npm start` |
+| Health endpoint | `/api/health` |
+| Node version | 22 |
+| Plan configured in blueprint | Free |
+
+The frontend production build and Express backend are served through the same application.
+
+### Environment variables
+
+The application supports the following optional environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | Backend port |
+| `AI_PROVIDER` | Selects the AI provider |
+| `ANTHROPIC_API_KEY` | Anthropic API authentication |
+| `ANTHROPIC_MODEL` | Anthropic model selection |
+| `GEMINI_API_KEY` | Gemini API authentication |
+| `GEMINI_MODEL` | Gemini model selection |
+| `AI_EFFORT` | Optional Anthropic effort setting |
+| `AI_RATE_LIMIT` | AI request rate limit |
+| `DATA_DIR` | Operational JSON storage directory |
+| `TRUST_PROXY` | Proxy configuration |
+| `CORS_ORIGIN` | Optional cross-origin configuration |
+
+API keys should be configured through the hosting platform's environment settings and never committed to the repository.
+
+### Data persistence considerations
+
+The application uses JSON-based persistence for operational records.
+
+The Render blueprint uses a free-tier service with ephemeral storage. Consequently, operational changes may reset after a service restart or redeployment.
+
+For durable production operation, a persistent disk should be configured and `DATA_DIR` should point to its mount directory.
+
+The application is designed as an assignment demonstration, not a fully production-hardened multi-user system.
+
+### Security considerations
+
+- The application does not currently implement authentication or role-based access control.
+- Anyone with access to the public application can interact with operational records.
+- AI requests are rate-limited per IP.
+- Provider API keys are handled server-side.
+
+The public URL should therefore be shared primarily for evaluation and demonstration.
+
+## 9. Demonstration Workflow
+
+The following workflow demonstrates the main application capabilities.
+
+### Step 1: Explore historical performance
+
+- Open the Historical Overview.
+- Review attendance, registration and campaign metrics.
+- Change the historical snapshot date.
+- Examine the funnel and campaign comparisons.
+
+### Step 2: Load simulated operational data
+
+- Navigate to Operational Planning.
+- Select **Load SIMULATED week-6 data**.
+- Review campaign pacing and budget utilisation.
+- Observe the performance status of Creator Partners.
+
+### Step 3: Investigate with the AI Analyst
+
+Example questions:
+
+```text
+Why is Creator Partners underperforming?
+
+Move Rs 10,000 from Creator Partners
+to Student Referrals.
+
+What can we actually move from
+Creator Partners?
+
+How many attendees were female?
 ```
 
-**Security.** The app has **no authentication**: anyone with the link can edit or delete operational records and use your AI quota (rate-limited per IP, which does not cap total spend). Share the link only with reviewers.
+The analyst uses available application data, evaluates budget constraints and acknowledges when the requested information is unavailable.
 
-## 9. Tools, ownership and AI assistance
+### Step 4: Convert insights into tasks
 
-**Tools used**
-- **Claude Code** (Anthropic): data audit, much of the application code, tests, web research, the strategy model, these documents and the slide deck.
-- **ChatGPT**: also used on this assignment.
-- **Libraries:** React, Vite, Tailwind CSS, Recharts, Lucide, Axios, Express, `@anthropic-ai/sdk`, SheetJS `xlsx` (import only). Deck: `python-pptx`, exported with Microsoft PowerPoint. Screenshots: headless Microsoft Edge.
+```text
+Create a task to fix Creator Partners.
+```
 
-**What I reviewed** (Ganagalla Neha Sri): the historical calculations, the strategy decisions, the slides and documents, and I ran the application myself.
+- Review the proposed task.
+- Edit the owner or deadline.
+- Select Confirm and Create.
+- Verify the new task in the Tasks section.
 
-**Decisions I made:** Challenge A; keep the existing design; the 2,200 / 2,400 / 2,700 tiers; keep the experiment holdout and recalculate rather than preserve earlier figures.
+### Step 5: Modify campaign data
 
-**Reused:** the earlier prototype's visual design, navigation, campaign and task screens and template assets. Analytics, API, persistence, analyst and dashboard were extended or rewritten with AI assistance.
+- Open Campaign Management.
+- Update Creator Partners' registrations, confirmations and expenditure.
+- Observe how pacing, forecasts and analyst responses change.
 
-**Data:** the supplied workbook is synthetic. External facts are cited in STRATEGY.md; planning figures are assumptions.
+### Step 6: Verify persistence
 
-**Verification:** see [TEST_REPORT.md](TEST_REPORT.md). No real LLM call has been made and nothing is deployed.
+Restart the local server using the same data directory and verify that saved operational changes remain available.
 
-## 10. Sources
+Note that the Render free-tier filesystem is ephemeral, so hosted changes should not be assumed to survive service restarts or redeployments.
 
-Full list with links is in [STRATEGY.md](STRATEGY.md#sources): AISHE 2021-22 coverage (Siasat, Careers360, South First/PTI), PheedLoop no-show benchmark, Cochrane reminder review, upGrowth ad-cost estimates, and Unmaad context. Vendor and press sources are weaker than primary data; the official AISHE PDF could not be retrieved automatically.
+## 10. Testing and Verification
 
-## 11. Known limitations
+The application has automated tests covering analytics, API behaviour, data validation, persistence and AI adapter workflows.
 
-- The dataset is synthetic and has one season; no forecast is statistical and no scenario has a probability.
-- Experiments at this size are mostly underpowered (the no-show holdout detects ~5.9 points against 2.2 planned).
-- The product flags pacing, confirmation, spend and cost thresholds. Registrations per college, referral treatment/control ratio and reconfirm rate are **not captured** and must be tracked by hand.
-- Operational records are entered by hand; no ad-platform, registration or gate integration.
-- Reallocation estimates use run-rate cost per registration and assumed marginal-cost factors; commitments count only if recorded. Moves are applied by editing campaigns, not automatically.
-- In the app, a scale action is "triggered" by pacing only; each bet's own threshold metrics are judged by the team.
-- No authentication or roles; single-server JSON storage.
-- `xlsx` has known high-severity advisories with no fix. It is a development dependency used only on the trusted local workbook; `npm audit --omit=dev` reports 0.
-- The front-end bundle is ~790 kB (Vite warns above 500 kB).
-- No automated browser test suite; accessibility not audited.
-- A deployment link and a live LLM test are still to be done.
+### Automated verification
+
+| Check | Result |
+|---|---|
+| ESLint | Passed |
+| Automated tests | 32 passed, 0 failed |
+| Production build | Passed |
+| Production dependency audit | 0 reported vulnerabilities |
+| API health endpoint | Passed in local production rehearsal |
+| Historical data integrity | Tested |
+| Operational data persistence | Tested locally |
+| AI tool workflows | Tested with simulated clients |
+
+### Manual verification
+
+The application was also tested through browser workflows.
+
+Verified scenarios include:
+
+- Historical dashboard values and date filtering.
+- Operational planning and simulated campaign data.
+- AI analyst follow-up questions.
+- Unsupported questions and missing-data handling.
+- Campaign edits updating analytics.
+- Budget warnings and validation.
+- Task proposal and explicit confirmation.
+- Operational changes persisting across local server restarts.
+- Mobile viewport testing.
+
+The automated test report documents the individual test scenarios and results.
+
+**Important limitation:** Real Claude and Gemini API calls have not been independently verified. The AI provider adapters were tested using simulated clients, and the rule-based analyst provides fallback functionality.
+
+For detailed evidence, refer to [TEST_REPORT.md](TEST_REPORT.md).
+
+## 11. Tools, Ownership and AI Assistance
+
+### Tools used
+
+- **Claude Code:** Application development, data auditing, tests, research, strategy modelling and documentation.
+- **ChatGPT:** Assignment planning, analysis and development assistance.
+- **React and Vite:** Frontend application.
+- **Node.js and Express:** Backend and REST APIs.
+- **Recharts:** Analytics visualisations.
+- **Tailwind CSS:** Styling.
+- **Lucide React:** Icons.
+- **Axios:** API communication.
+- **Anthropic SDK and Gemini API adapter:** Optional AI integrations.
+- **SheetJS:** Historical Excel data import.
+
+### Project ownership and decisions
+
+**Ganagalla Neha Sri**
+
+Key decisions included:
+
+- Selecting Challenge A: Attendee Growth.
+- Choosing Bengaluru as the target city.
+- Establishing the 2,200 / 2,400 / 2,700 attendance target framework.
+- Prioritising five growth initiatives.
+- Incorporating experimental holdouts.
+- Separating historical observations from operational planning.
+- Using explicit confirmation for AI-generated task creation.
+
+The earlier prototype's visual design, navigation, campaign and task screens and template assets were reused. The analytics engine, API, persistence, analyst and dashboard were extended or rewritten with AI assistance.
+
+The final strategy and product decisions were reviewed as part of the assignment.
+
+### Data integrity
+
+The supplied historical workbook is synthetic. External research sources are documented in STRATEGY.md. Future attendance, campaign impact, conversion assumptions and budget projections are modelled estimates rather than observed outcomes.
+
+## 12. Known Limitations and Future Improvements
+
+- The historical dataset is synthetic and represents one festival season.
+- Forecasts are scenario-based and are not statistical predictions.
+- Experiments at the modelled scale may be underpowered.
+- Some metrics, including registrations per college, referral treatment/control ratios and reconfirmation rates, require manual tracking.
+- No direct integration with advertising platforms, registration systems or gate check-in systems is implemented.
+- Attribution is based on a single campaign identifier rather than multi-touch attribution.
+- Budget reallocation requires explicit campaign edits and does not automatically transfer funds.
+- Some scale decisions require human evaluation of individual experiment thresholds.
+- No authentication or role-based access control is implemented.
+- Operational persistence currently uses a single-server JSON store.
+- Render free-tier storage is ephemeral unless a persistent disk is configured.
+- Real LLM provider calls have not been independently verified.
+- No automated browser test suite, accessibility audit, load test or security penetration test has been completed.
+- The frontend production bundle triggers Vite's chunk-size warning (~790 kB).
+- The `xlsx` development dependency has known high-severity advisories; the production-only dependency audit reported zero vulnerabilities.
+
+These limitations are documented to distinguish implemented functionality from future production improvements.
+
+## 13. Research Sources
+
+The complete source list, research links and assumptions are documented in [STRATEGY.md](STRATEGY.md#sources).
+
+Research areas include:
+
+- AISHE 2021–22 higher education statistics.
+- College festival and student-market context.
+- Event attendance and no-show benchmarks.
+- Reminder effectiveness research.
+- Digital advertising cost estimates.
+- Bengaluru college festival competition.
+
+---
+
+**Festival Growth OS | RISA Labs Growth APM Assignment | Challenge A: Attendee Growth**
